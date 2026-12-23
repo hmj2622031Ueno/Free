@@ -1,6 +1,7 @@
 #include "DxLib.h"
 #include <iostream>
 #include "Player.h"
+#include "Stage.h"
 
 int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nCmdShow)
 {
@@ -12,10 +13,21 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	SetBackgroundColor(0, 0, 0);	// 背景色の指定
 	SetDrawScreen(DX_SCREEN_BACK);	// 描画面を裏画面にする
 	Player player;
+	Stage stage;
 
 	while (1)	// メインループ
 	{
 		ClearDrawScreen();	// 画面をクリアする
+		
+		// キー入力
+		bool moveRight = CheckHitKey(KEY_INPUT_D);
+		bool moveLeft = CheckHitKey(KEY_INPUT_A);
+
+		// ステージ更新・描画
+		stage.Update(moveRight, moveLeft);
+		stage.Draw();
+
+		// プレイヤー更新・描画
 		player.Update();
 		player.Draw();
 
@@ -25,6 +37,7 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 		if (CheckHitKey(KEY_INPUT_ESCAPE) == 1) { break; }	// ESCキーが押されたら終了
 	}
 
+	stage.Release();
 	DxLib_End();	// DXライブラリ使用の終了処理
 	return 0;		// ソフトの終了
 }

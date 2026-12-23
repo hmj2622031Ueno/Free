@@ -3,6 +3,9 @@
 // コンストラクタ
 Player::Player()
 {
+	// 白色を透明色に設定
+	SetTransColor(255, 255, 255);
+
 	// 画像読み込み
 	imgMove[0] = LoadGraph("image/Move0.png");
 	imgMove[1] = LoadGraph("image/Move1.png");
